@@ -1,5 +1,5 @@
 # benchmark.py
-# last updated: 7/16/2026
+# ast updated: 7/30/2026
 # Author: Nelson Nguyen
 
 
@@ -26,7 +26,11 @@ def run(governor, workload, duration):
 
         run_workload(workload, duration)
 
-        logger.stop_logging()
-
     finally:
+        logger.stop_logging()
         restore_governor(original)
+
+
+# execute command
+if __name__ == "__main__":
+    run(governor="schedutil", workload="idle", duration=30)
